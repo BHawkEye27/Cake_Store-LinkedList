@@ -1,0 +1,72 @@
+import java.util.*;
+public class CakeList
+{
+    public static void main (String []args)
+    {
+        //Create a Linked List object names cList
+        Cake c;
+        LinkedList cList = new LinkedList();
+        Scanner sc = new Scanner (System.in);
+        
+        System.out.println("Enter The Quantity Of Cake : ");
+        int qty= sc.nextInt();
+        //Store Cake
+        for (int i = 0; i < qty; i++)
+        {
+            System.out.println("Enter Cake Name : ");
+            String n = sc.next();
+            System.out.println("Enter Cake Weight in kg : ");
+            double w = sc.nextDouble();
+            System.out.println("Enter Cake Price : RM ");
+            double p = sc.nextDouble();
+
+            c = new Cake (n,w,p);
+            cList.insertAtFront(c);
+        }
+    
+        //Display cake objects that name started with ‘C’
+        System.out.println("\nCake Name That Start With C \n");
+        String name;
+        c = (Cake) cList.getFirst();
+        while (c != null)
+        {
+            if (c.getName() .contains("C"))
+            {
+                name = c.getName();
+                System.out.println("Cake Name That Start With C is : " + name );
+            }
+            else
+            {
+                name = c.getName();
+                System.out.println("Cake Name That Does Not Start With C is : " + name );
+            }
+            c = (Cake) cList.getNext();
+        }
+        
+        //Calculate total price for all cake objects in cList
+        double sum = 0.0;
+        double total = 0.0;
+        c = (Cake) cList.getFirst();
+        while (c != null)
+        {
+            sum = c.getWeight() * c.getPrice();
+            total += sum;
+            c = (Cake) cList.getNext();
+        }
+        System.out.println("\nTotal Price For All Cakes : RM " + total);
+       
+        //Find the most expensive cake in the list, display the cake detail
+        double highest = 0.0;
+        c = (Cake) cList.getFirst();
+        while (c != null)
+        {
+            if(c.getPrice() > highest)
+            {
+                highest = c.getPrice();
+                c.display();
+            }
+            c = (Cake) cList.getNext();
+        }
+        System.out.println("Most Expensive Cake : RM " + highest);
+    }
+}
