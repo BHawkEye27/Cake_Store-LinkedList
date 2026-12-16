@@ -1,0 +1,55 @@
+public class Cake
+{
+    private String name;
+    private double weight;
+    private double price;
+    
+    public Cake(String n,double w,double p)
+    {
+        name = n;
+        weight = w;
+        price = p;
+    }
+    
+    public void setName(String n)
+    {
+        name = n;
+    }
+    
+    public void setWeight(double w)
+    {
+        weight = w;
+    }
+    
+    public void setPrice(double p)
+    {
+        price = p;
+    }
+    
+    public String getName()
+    {
+        return name;
+    }
+    
+    public double getWeight()
+    {
+        return weight;
+    }
+    
+    public double getPrice()
+    {
+        return price;
+    }
+    
+    public double calcPrice() 
+    {
+        double calcPrice = weight * price;
+        return calcPrice;
+    }
+    
+    public void display()
+    {
+        System.out.println("\nCake Name : " + name + "\nWeight : " + weight + " kg" +"\nPrice : RM " + price);
+    }
+
+}
